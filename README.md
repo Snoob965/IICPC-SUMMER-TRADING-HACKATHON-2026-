@@ -8,7 +8,7 @@ Built for **IICPC Summer Hackathon 2026**. Today everything runs on a single hos
 
 ## What It Does
 
-Contestants submit a Linux binary that implements a matching engine / order book. The platform:
+Contestants submit a Linux binary that implements a matching engine/ order book. The platform:
 
 1. Runs it in Docker with CPU, memory and PID limits (`--cpus=1 --memory=256m --pids-limit=128`)
 2. Fires a ramped, constant-rate stream of orders at it (limit, market, cancel, mixed, chaos)
