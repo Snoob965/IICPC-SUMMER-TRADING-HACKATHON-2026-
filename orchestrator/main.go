@@ -63,24 +63,19 @@ func runBotFleet(contestantID string, mode string) {
 		fmt.Printf("[Orchestrator] Bot fleet complete for %s\n", contestantID)
 	}
 
-	// Expected result counts per mode
-	expected := 690
-	if mode == "standard" {
-		expected = 1600
-	} else if mode == "marathon" {
-		expected = 3200
-	}
-
-	runTelemetry(contestantID, expected, topic)
+	// No expected count is passed any more: telemetry derives it from --maxbots
+	// using the same ramp as the bot fleet. The old per-mode constants (1600 /
+	// 3200) never matched the 100 bots actually launched (690 results in every
+	// mode), so standard/marathon runs always sat out the full telemetry timeout.
+	runTelemetry(contestantID, topic)
 }
 
-func runTelemetry(contestantID string, expected int, topic string) {
+func runTelemetry(contestantID string, topic string) {
 	fmt.Printf("[Orchestrator] Running telemetry for %s (topic: %s)\n", contestantID, topic)
 
 	// Use pre-built binary (./telemetry_bin) — avoids go run compile delay.
 	// Build it once with: cd ../telemetry && go build -o ../orchestrator/telemetry_bin .
 	cmd := exec.Command("./telemetry_bin",
-		"--expected", fmt.Sprintf("%d", expected),
 		"--contestant", contestantID,
 		"--maxbots", "100",
 		"--topic", topic,
